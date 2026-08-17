@@ -1,0 +1,20 @@
+---------------------------------------------------------------------------------------------------
+Version: 0.0.4
+Date: 01. 31. 2026
+  Bugfixes:
+    - Flight speed now recognizes terrain improvements such as concrete.
+---------------------------------------------------------------------------------------------------
+Version: 0.0.3
+Date: 01. 31. 2026
+  Bugfixes:
+    - More LUA scripting flubs.
+---------------------------------------------------------------------------------------------------
+Version: 0.0.2
+Date: 01. 31. 2026
+  Bugfixes:
+    - Fixed old LUA controls to use modern ones.
+---------------------------------------------------------------------------------------------------
+Version: 0.0.1
+Date: 01. 31. 2026
+  Features:
+    - Mech suit flight speed set to match walking speed.

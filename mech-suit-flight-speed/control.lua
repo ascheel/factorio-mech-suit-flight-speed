@@ -8,14 +8,37 @@ local function get_base_flying_speed(character)
   return nil
 end
 
-local function update_character_flying_speed(character)
+local function update_character_flying_speed(player)
+  if not (player and player.valid) then
+    return
+  end
+
+  local character = player.character
   if not (character and character.valid) then
     return
   end
 
-  local running_speed = character.running_speed
+  local running_speed = player.character_running_speed
   if not running_speed then
     return
+  end
+
+  local tile_modifier = nil
+  if character.surface then
+    local tile = character.surface.get_tile(character.position)
+    if tile and tile.prototype then
+      tile_modifier = tile.prototype.walking_speed_modifier
+    end
+  end
+
+  if tile_modifier then
+    if tile_modifier > 1 then
+      -- Apply speed bonus (concrete, etc.)
+      running_speed = running_speed * tile_modifier
+    elseif tile_modifier < 1 then
+      -- Remove speed penalty (oil, etc.)
+      running_speed = running_speed / tile_modifier
+    end
   end
 
   local base_flying_speed = get_base_flying_speed(character)
@@ -34,20 +57,20 @@ end
 
 local function update_player(player)
   if player and player.valid then
-    update_character_flying_speed(player.character)
+    update_character_flying_speed(player)
   end
 end
 
 script.on_event(defines.events.on_player_created, function(event)
-  update_player(game.get_player(event.player_index))
+  update_player(game.players[event.player_index])
 end)
 
 script.on_event(defines.events.on_player_respawned, function(event)
-  update_player(game.get_player(event.player_index))
+  update_player(game.players[event.player_index])
 end)
 
 script.on_event(defines.events.on_player_armor_inventory_changed, function(event)
-  update_player(game.get_player(event.player_index))
+  update_player(game.players[event.player_index])
 end)
 
 script.on_event(defines.events.on_tick, function(event)
